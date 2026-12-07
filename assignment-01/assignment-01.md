@@ -1,8 +1,8 @@
 # Homework 01: GPU Media Worker
  
 **Project:** Pip and the Lost Kite
-**Author:** ____
-**Date:** ____
+**Author:** Evan Hofmeister
+**Date:** 12/05/2026
  
 ---
  
