@@ -1,20 +1,18 @@
 # Homework 01: GPU Media Worker
  
 **Project:** Pip and the Lost Kite
-**Author:** Evan Hofmeister
-**Date:** 12/05/2026
  
 ---
  
 ## 1. Creative idea
  
-**What is your creative idea, and why did you choose it?** (2–3 sentences)
+**What is the creative idea behind your asset? Why did you choose this topic?**
  
-> I created a 10-page children's picture book, "Pip and the Lost Kite," about a small fox cub in a yellow raincoat who finds a lost kite and returns it to its owner, a little owl. I chose it to test how well an open image model keeps one character consistent across ten different scenes, using only a fixed seed and an identical character description in every prompt. The story format turns ten prompt variations into one coherent piece, and I can reuse it in Homework 3 to add narration.
+> My idea is a 10-page children's picture book about Pip, a little fox in a yellow raincoat who finds a lost kite and returns it to an owl. I went with a soft watercolor style with pastel colors, so it feels like a real bedtime storybook. I picked this because keeping the same character across many scenes is hard for image models, and I wanted to see how far a detailed prompt and a fixed seed could get me.
  
 ### Prompts
  
-Each prompt is built as `CHARACTER + STYLE + Scene`, with the same seed for all 10 pages.
+Each prompt is built as `CHARACTER + STYLE + Scene`, with the same seed (42) for all 10 pages.
  
 ```python
 CHARACTER = (
@@ -56,15 +54,11 @@ NEGATIVE = (
  
 ## 2. Model
  
-**Which model did you use?**
- 
 > `Efficient-Large-Model/Sana_1600M_1024px_diffusers` (Sana 1.6B, 1024x1024)
  
 ---
  
 ## 3. Modality
- 
-**Which modality: image, video, speech, music, or other?**
  
 > Image
  
@@ -72,89 +66,37 @@ NEGATIVE = (
  
 ## 4. Run type
  
-**How did you run it: Endpoint, DevLab, or Job?**
- 
 > Endpoint (Nebius Serverless AI Endpoint, called from my laptop)
  
 ---
  
 ## 5. GPU
  
-**Which GPU: L40S, H100, H200, RTX PRO 6000, or other?**
- 
-> 1x NVIDIA L40S (48 GB), ____ (preemptible / on-demand)
+> 1x NVIDIA L40S (48 GB), preemptible ($0.81/hr = $0.000225/s)
  
 ---
  
-## 6. Generation time
+## 6. Median generation time per asset
  
-**What was your median generation time per asset, in seconds?**
- 
-> ____ s (TODO: fill in after the run)
- 
-| Asset | Generation time (s) |
-|------:|--------------------:|
-| 1     |                     |
-| 2     |                     |
-| 3     |                     |
-| 4     |                     |
-| 5     |                     |
-| 6     |                     |
-| 7     |                     |
-| 8     |                     |
-| 9     |                     |
-| 10    |                     |
-| **Median** |                |
+> 3.8 s
  
 ---
  
-## 7. Cost
+## 7. Projected cost per asset at 1,000 assets
  
-**What is your projected cost per asset at 1,000 assets, in USD?**
- 
-> $____ (TODO: fill in after the run)
- 
-Formula:
+> $0.0009
  
 ```text
-price_per_second  = price_per_hour / 3600
-fixed_cost        = (startup_s + model_load_s) x price_per_second
-cost_per_asset    = median_generation_s x price_per_second
+fixed_cost        = (startup_s + model_load_s) x $0.000225
+cost_per_asset    = median_generation_s x $0.000225
 projected_at_1000 = (fixed_cost + 1000 x cost_per_asset) / 1000
 ```
  
-| Item                          | Value |
-|-------------------------------|------:|
-| GPU / tier                    | L40S, ____ |
-| Price per hour (USD)          |       |
-| Price per second (USD)        |       |
-| Startup time (s)              |       |
-| Model load time (s)           |       |
-| Fixed cost per run (USD)      |       |
-| Cost per asset (USD)          |       |
-| Projected cost per asset at 1,000 assets (USD) |  |
- 
----
- 
-## Setup
- 
-| Setting | Value |
-|---|---|
-| Platform | Nebius AI Cloud, Serverless AI Endpoint |
-| Region | ____ |
-| Model | `Efficient-Large-Model/Sana_1600M_1024px_diffusers` |
-| GPU | 1x NVIDIA L40S (48 GB) |
-| Resolution | 1024x1024 |
-| Seed | 42 (fixed for all 10 pages) |
-| Timing measured | ____ (server-side / client-side) |
- 
----
- 
-## Results
- 
-Images: ____
- 
-Code: ____
- 
-Post: ____
+| Item                                           |     Value |
+|------------------------------------------------|----------:|
+| Price per second (USD)                         | $0.000225 |
+| Startup + model load (s)                       |       360 |
+| Fixed cost per run (USD)                       |    $0.081 |
+| Cost per asset (USD)                           | $0.000855 |
+| Projected cost per asset at 1,000 assets (USD) | $0.00094 (~$0.0009) |
  
