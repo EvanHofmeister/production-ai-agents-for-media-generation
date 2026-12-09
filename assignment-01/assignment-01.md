@@ -1,6 +1,12 @@
 # Homework 01: GPU Media Worker
  
 **Project:** Pip and the Lost Kite
+
+---
+- Notebook: [assignment-01/assignment-01.ipynb](assignment-01/assignment-01.ipynb)
+
+ 
+
  
 ---
  
@@ -8,7 +14,7 @@
  
 **What is the creative idea behind your asset? Why did you choose this topic?**
  
-> My idea is a 10-page children's picture book about Pip, a little fox in a yellow raincoat who finds a lost kite and returns it to an owl. I went with a soft watercolor style with pastel colors, so it feels like a real bedtime storybook. I picked this because keeping the same character across many scenes is hard for image models, and I wanted to see how far a detailed prompt and a fixed seed could get me.
+> My idea is a multi-page children's picture book about Pip, a little fox in a yellow raincoat who finds a lost kite and returns it to an owl. I went with a soft watercolor style with pastel colors, so it feels like a real bedtime storybook. I picked this because keeping the same character across many scenes is hard for image models, and I wanted to see how far a detailed prompt and a fixed seed could get me.
  
 ### Prompts
  
@@ -85,18 +91,5 @@ NEGATIVE = (
 ## 7. Projected cost per asset at 1,000 assets
  
 > $0.0009
- 
-```text
-fixed_cost        = (startup_s + model_load_s) x $0.000225
-cost_per_asset    = median_generation_s x $0.000225
-projected_at_1000 = (fixed_cost + 1000 x cost_per_asset) / 1000
-```
- 
-| Item                                           |     Value |
-|------------------------------------------------|----------:|
-| Price per second (USD)                         | $0.000225 |
-| Startup + model load (s)                       |       360 |
-| Fixed cost per run (USD)                       |    $0.081 |
-| Cost per asset (USD)                           | $0.000855 |
-| Projected cost per asset at 1,000 assets (USD) | $0.00094 (~$0.0009) |
+
  
