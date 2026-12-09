@@ -3,7 +3,7 @@
 **Project:** Pip and the Lost Kite
 
 ---
-- Notebook: [assignment-01/assignment-01.ipynb](assignment-01/assignment-01.ipynb)
+- Notebook: [assignment-01.ipynb](assignment-01.ipynb)
 
  
 
